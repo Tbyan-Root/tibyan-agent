@@ -1,12 +1,12 @@
 #!/bin/sh
 # إعداد مترجم تبيان لمكتبة الوكيل: يستعمل $TIBYAN إن كان صالحًا، وإلا يبني/يجلب
-# مستودع tibyan-c بجوار هذا المستودع (../tibyan-c) كما تفترض أوامر التشغيل.
+# مستودع tibyan بجوار هذا المستودع (../tibyan) كما تفترض أوامر التشغيل.
 # الاستعمال من جذر المستودع:  sh scripts/إعداد_المترجم.sh
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SIDE=$(dirname "$ROOT")/tibyan-c
-REPO_URL="https://github.com/Tbyan-Root/tibyan-c.git"
+SIDE=$(dirname "$ROOT")/tibyan
+REPO_URL="https://github.com/Tbyan-Root/tibyan.git"
 
 ok() { [ -n "${1:-}" ] && [ -x "$1" ]; }
 
@@ -29,7 +29,7 @@ elif [ -e "$SIDE" ]; then
     echo "المسار $SIDE موجود وليس مستودع git — أزحه أو ضع المترجم في \$TIBYAN." >&2
     exit 1
 else
-    echo "جلب tibyan-c إلى $SIDE"
+    echo "جلب tibyan إلى $SIDE"
     git clone --depth 1 "$REPO_URL" "$SIDE"
 fi
 
